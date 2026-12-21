@@ -22,20 +22,20 @@ nginx   |     Nginx             | Reverse proxy, the only published port
 ## Guide to Get Started
 Prerequisite: Docker with Compose v2.
 
-Bash:
-```
+
+```bash
 git clone https://github.com/<your-username>/<your-repo>.git
 cd <your-repo>
 cp .env.example .env
 ```
 
 Development (live reload, Node debugger on 127.0.0.1:9229):
-```
+```bash
 docker compose --profile dev up --build
 ```
 
 Production (small images, no source mounts, auto-restart):
-```
+```bash
 docker compose --profile prod up -d --build
 ```
 
@@ -44,12 +44,12 @@ Vote page: http://vote.localhost
 Results: http://results.localhost
 
 Optional: seed 3,000 fake votes:
-```
+```bash
 docker compose --profile dev --profile seed up
 ```
 
 Stop and clean up:
-```
+```bash 
 docker compose --profile dev --profile prod down -v
 ```
 

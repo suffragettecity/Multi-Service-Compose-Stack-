@@ -11,13 +11,15 @@ handling.
 ## Architecture
 ![architecture](imgs/compose_architecture.png)
 
-### Service   ### Tech          ### Role
+### Service     Tech           Role
+```
 vote    |     Python / Flask    | Web page for casting a vote
 redis   |     Redis             | Ephemeral queue that holds incoming votes
 worker  |     .NET              | Moves votes from Redis into Postgres
 db      |     PostgreSQL        | Stores the votes
 result  |     Node.js/Socket.io | Live results page
 nginx   |     Nginx             | Reverse proxy, the only published port
+```
 
 ## Guide to Get Started
 Prerequisite: Docker with Compose v2.

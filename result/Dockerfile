@@ -1,25 +1,24 @@
-FROM node:18-slim
-
-# add curl for healthcheck
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends curl tini && \
-    rm -rf /var/lib/apt/lists/*
-
-WORKDIR /usr/local/app
-
-# have nodemon available for local dev use (file watching)
-RUN npm install -g nodemon
-
+FROM node:22-alpine AS base 
+WORKDIR usr/local/app
 COPY package*.json ./
 
-RUN npm ci && \
- npm cache clean --force && \
- mv /usr/local/app/node_modules /node_modules
+FROM base AS deps
+RUN npm ci --omit=dev && npm cache clean --force 
 
-COPY . .
+FROM base AS dev 
+RUN npm ci && npm install -g nodemon && mv node_modules /node_modules
+ENV PORT=3000
+CMD ["nodemon", "--inspect=0.0.0.0", "server.js"]
 
-ENV PORT=80
-EXPOSE 80
-
-ENTRYPOINT ["/usr/bin/tini", "--"]
+FROM node:22-alpine AS prod 
+RUN apk add --no-cache tini 
+WORKDIR /usr/local/app
+ENV NODE_ENV=production PORT=3000
+COPY --from=deps /usr/local/app/node_modules ./node_modules
+COPY server.js ./
+COPY views ./views
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=15s --timeout=3s CMD wget -q0- http://localhost:3000/ || exit 1
+ENTRYPOINT [ "/sbin/tini", "--" ]
 CMD ["node", "server.js"]

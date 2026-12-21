@@ -11,7 +11,7 @@ handling.
 ## Architecture
 ![architecture](imgs/compose_architecture.png)
 
-### Service     Tech           Role
+### Service/Tech/Role
 ```
 vote    |     Python / Flask    | Web page for casting a vote
 redis   |     Redis             | Ephemeral queue that holds incoming votes

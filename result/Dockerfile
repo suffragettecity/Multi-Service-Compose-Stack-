@@ -1,5 +1,5 @@
 FROM node:22-alpine AS base 
-WORKDIR usr/local/app
+WORKDIR /usr/local/app
 COPY package*.json ./
 
 FROM base AS deps

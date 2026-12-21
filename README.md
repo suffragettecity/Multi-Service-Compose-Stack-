@@ -9,7 +9,7 @@ My work is the containerization and infrastructure layer: Dockerfiles, Compose s
 handling. 
 
 ## Architecture
-![architecture](imgs/compose.png)
+![architecture](imgs/compose_architecture.png)
 
 ### Service   ### Tech          ### Role
 vote    |     Python / Flask    | Web page for casting a vote
